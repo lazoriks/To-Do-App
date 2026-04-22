@@ -1,0 +1,39 @@
+<div class="modal-backdrop" (click)="cancel()">
+  <div class="modal" (click)="$event.stopPropagation()">
+    <h2>{{ editTodo() ? 'Edit Todo' : 'New Todo' }}</h2>
+
+    @if (error()) {
+      <div class="error">{{ error() }}</div>
+    }
+
+    <div class="field">
+      <label for="title">Title *</label>
+      <input
+        id="title"
+        type="text"
+        [value]="title()"
+        (input)="setTitle($any($event.target).value)"
+        placeholder="What needs to be done?"
+        autofocus
+      />
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea
+        id="description"
+        [value]="description()"
+        (input)="setDescription($any($event.target).value)"
+        placeholder="Optional details..."
+        rows="3"
+      ></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn-secondary" (click)="cancel()" [disabled]="loading()">Cancel</button>
+      <button class="btn-primary" (click)="submit()" [disabled]="loading()">
+        {{ loading() ? 'Saving...' : (editTodo() ? 'Update' : 'Create') }}
+      </button>
+    </div>
+  </div>
+</div>

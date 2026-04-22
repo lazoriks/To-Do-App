@@ -1,0 +1,56 @@
+<div class="container">
+  <header>
+    <h1>My Todos</h1>
+    <button class="btn-add" (click)="openCreate()">+ New Todo</button>
+  </header>
+
+  <div class="filters">
+    <button [class.active]="filter() === 'all'" (click)="setFilter('all')">All</button>
+    <button [class.active]="filter() === 'active'" (click)="setFilter('active')">Active</button>
+    <button [class.active]="filter() === 'completed'" (click)="setFilter('completed')">Completed</button>
+    <span class="count">{{ remaining() }} remaining</span>
+  </div>
+
+  @if (loading()) {
+    <div class="state-msg">Loading...</div>
+  } @else if (filtered().length === 0) {
+    <div class="state-msg">
+      {{ filter() === 'all' ? 'No todos yet. Create one!' : 'No ' + filter() + ' todos.' }}
+    </div>
+  } @else {
+    <ul class="todo-list">
+      @for (todo of filtered(); track todo.id) {
+        <li class="todo-item" [class.completed]="todo.completed">
+          <label class="checkbox-wrap">
+            <input
+              type="checkbox"
+              [checked]="todo.completed"
+              (change)="toggleComplete(todo)"
+            />
+            <span class="checkmark"></span>
+          </label>
+
+          <div class="todo-content">
+            <span class="todo-title">{{ todo.title }}</span>
+            @if (todo.description) {
+              <span class="todo-desc">{{ todo.description }}</span>
+            }
+          </div>
+
+          <div class="todo-actions">
+            <button class="btn-icon edit" (click)="openEdit(todo)" title="Edit">✏️</button>
+            <button class="btn-icon delete" (click)="delete(todo)" title="Delete">🗑️</button>
+          </div>
+        </li>
+      }
+    </ul>
+  }
+</div>
+
+@if (showForm()) {
+  <app-todo-form
+    [editTodo]="editingTodo()"
+    (saved)="onSaved()"
+    (cancelled)="closeForm()"
+  />
+}

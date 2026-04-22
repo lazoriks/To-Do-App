@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(./mvnw compile *)",
+      "Bash(./mvnw spring-boot:run *)",
+      "Bash(mvn spring-boot:run *)",
+      "Bash(npm --version)",
+      "Bash(ng version *)",
+      "Bash(ng new *)",
+      "Bash(ng serve *)"
+    ]
+  }
+}
